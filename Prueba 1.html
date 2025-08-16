@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ayuda en Informática</title>
+</head>
+<body>
+  <h3>👤 Discord: <strong>luxyusss</strong></h3>
+  <h1>💻 ¿Alguien me puede ayudar en informática?</h1>
+
+  <input type="text" id="respuesta" placeholder="✏️ Escribe tu respuesta">
+  <button onclick="guardarRespuesta()">💾 Guardar</button>
+  
+  <!-- Botón oculto por defecto -->
+  <button id="btnBorrar" onclick="borrarTodo()" style="display:none;">🗑️ Borrar Todo</button>
+
+  <ul id="listaRespuestas"></ul>
+
+  <script>
+    function guardarRespuesta() {
+      let input = document.getElementById("respuesta");
+      let texto = input.value;
+      if (texto.trim() === "") return;
+
+      let respuestas = JSON.parse(localStorage.getItem("respuestas")) || [];
+      respuestas.push(texto);
+      localStorage.setItem("respuestas", JSON.stringify(respuestas));
+
+      input.value = "";
+      mostrarRespuestas();
+    }
+
+    function mostrarRespuestas() {
+      let lista = document.getElementById("listaRespuestas");
+      lista.innerHTML = "";
+      let respuestas = JSON.parse(localStorage.getItem("respuestas")) || [];
+      respuestas.forEach((r) => {
+        let li = document.createElement("li");
+        li.textContent = "💬 " + r;
+        lista.appendChild(li);
+      });
+    }
+
+    function borrarTodo() {
+      localStorage.removeItem("respuestas");
+      mostrarRespuestas();
+      alert("🧹 Se borraron todas las respuestas");
+    }
+
+    // 🔑 Para mostrar tu botón secreto
+    function activarModoAdmin() {
+      let clave = prompt("Introduce la clave secreta:");
+      if (clave === "1234") {  // <-- Aquí pones tu clave
+        document.getElementById("btnBorrar").style.display = "inline-block";
+        alert("✅ Modo administrador activado");
+      } else {
+        alert("❌ Clave incorrecta");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", mostrarRespuestas);
+
+    // Activa el modo admin con ALT + A
+    document.addEventListener("keydown", function(e) {
+      if (e.altKey && e.key.toLowerCase() === "a") {
+        activarModoAdmin();
+      }
+    });
+  </script>
+</body>
+</html>
+
